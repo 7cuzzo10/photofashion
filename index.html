@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Fashion | Fototessere, Stampe per Mostre e Musei, Laboratorio Fotografico</title>
+  <meta name="description" content="Photo Fashion a San Donà di Piave: stampe in altissima qualità per mostre e musei (fine-art, tela, pannelli), fototessere professionali, laboratorio, digitalizzazione e negozio.">
+
+  <!-- FAVICON: la piccola icona nella scheda del browser (usa il logo) -->
+  <link rel="icon" type="image/png" href="logo-pf.png">
+
+  <!-- FONT DI GOOGLE FONTS: Playfair Display (titoli) + Montserrat (testi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       1) VARIABILI: QUI CAMBI COLORI E FONT DI TUTTO IL SITO
+       ============================================================ */
+    :root {
+      --colore-sfondo:        #ffffff;   /* Sfondo principale, bianco        */
+      --colore-sezione:       #f7f4ef;   /* Sfondo sezioni alternate (avorio)*/
+      --colore-testo:         #201c19;   /* Testo scuro (inchiostro)         */
+      --colore-testo-chiaro:  #6b6560;   /* Testo secondario/grigio          */
+      --colore-accento:       #c8922b;   /* Accento oro/ambra                */
+      --colore-accento-scuro: #a5741d;   /* Accento più scuro (hover)        */
+      --colore-scuro:         #201c19;   /* Footer e sezioni scure           */
+
+      --font-titoli: 'Playfair Display', serif;
+      --font-testo:  'Montserrat', sans-serif;
+
+      --larghezza-max: 1140px;
+      --raggio:        14px;
+    }
+
+    /* ============================================================
+       2) RESET DI BASE E IMPOSTAZIONI GENERALI
+       ============================================================ */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { font-family: var(--font-testo); color: var(--colore-testo); background: var(--colore-sfondo); line-height: 1.7; }
+
+    .contenitore { width: 90%; max-width: var(--larghezza-max); margin: 0 auto; }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    svg { flex-shrink: 0; }
+
+    h1, h2, h3 { font-family: var(--font-titoli); line-height: 1.2; font-weight: 600; }
+
+    .etichetta { display: inline-block; font-size: .8rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--colore-accento); margin-bottom: 12px; }
+
+    .bottone { display: inline-flex; align-items: center; gap: 10px; background: var(--colore-accento); color: #fff; padding: 14px 28px; border-radius: 50px; font-weight: 600; font-family: var(--font-testo); transition: background .25s ease, transform .25s ease; }
+    .bottone:hover { background: var(--colore-accento-scuro); transform: translateY(-2px); }
+    .bottone svg { width: 18px; height: 18px; }
+    .bottone-chiaro { background: transparent; border: 2px solid #fff; color: #fff; }
+    .bottone-chiaro:hover { background: #fff; color: var(--colore-testo); }
+
+    .sezione { padding: 90px 0; }
+    .intestazione-sezione { text-align: center; max-width: 640px; margin: 0 auto 55px; }
+    .intestazione-sezione h2 { font-size: 2.3rem; margin-bottom: 14px; }
+    .intestazione-sezione p { color: var(--colore-testo-chiaro); }
+
+    /* ============================================================
+       3) HEADER: SOLO LOGO CENTRATO + MENU SOTTO
+       ============================================================ */
+    .header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.95); backdrop-filter: blur(6px); border-bottom: 1px solid #eee; }
+    .header-inner {
+      position: relative;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 0;
+    }
+
+    /* Logo minimal centrato (solo immagine, senza testo) */
+    .logo { display: inline-flex; }
+    .logo-img { height: 52px; width: auto; }
+
+    /* Menu centrato sotto al logo */
+    .menu { display: flex; gap: 34px; }
+    .menu a { font-weight: 500; font-size: .98rem; position: relative; padding: 4px 0; }
+    .menu a::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 0; height: 2px; background: var(--colore-accento); transition: width .25s ease; }
+    .menu a:hover::after { width: 100%; }
+
+    /* Hamburger: appare solo su mobile, in alto a destra */
+    .hamburger { display: none; position: absolute; right: 0; top: 18px; background: none; border: none; cursor: pointer; color: var(--colore-testo); }
+    .hamburger svg { width: 26px; height: 26px; }
+
+    /* ============================================================
+       4) HERO (sezione iniziale) - FOTO DELLA VETRINA
+       ============================================================ */
+    .hero {
+      position: relative; color: #fff;
+      background:
+        linear-gradient(rgba(20,16,12,.55), rgba(20,16,12,.80)),
+        url('hero-negozio.jpg') center/cover no-repeat;
+      background-color: var(--colore-scuro);
+    }
+    .hero-contenuto { max-width: 760px; padding: 120px 0 130px; }
+    .hero .etichetta { color: #f0c874; }
+    .hero h1 { font-size: 3.2rem; margin-bottom: 20px; }
+    .hero h1 .risalto { color: #f0c874; }
+    .hero p { font-size: 1.15rem; margin-bottom: 18px; color: #f3efe9; }
+    .hero-bottoni { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 30px; }
+
+    /* ============================================================
+       5) SEZIONE MOSTRE & MUSEI (in grande evidenza, fondo scuro)
+       ============================================================ */
+    .mostre { background: var(--colore-scuro); color: #fff; }
+    .mostre .etichetta { color: #f0c874; }
+    .mostre .intestazione-sezione h2 { color: #fff; }
+    .mostre .intestazione-sezione p { color: #d9d3cc; }
+    .mostre-cta { text-align: center; margin-top: 45px; }
+
+    /* Griglia dei punti di forza */
+    .mostre-griglia { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
+    .mostre-punto {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--raggio);
+      padding: 30px 26px; text-align: center;
+      transition: background .25s ease, transform .25s ease;
+    }
+    .mostre-punto:hover { background: rgba(255,255,255,.09); transform: translateY(-6px); }
+    .mostre-icona { color: #f0c874; margin-bottom: 16px; }
+    .mostre-icona svg { width: 34px; height: 34px; }
+    .mostre-punto h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .mostre-punto p { color: #c9c2ba; font-size: .95rem; }
+
+    /* ============================================================
+       6) BLOCCO FOTOTESSERE IN EVIDENZA (con confronto)
+       ============================================================ */
+    .fototessere { background: var(--colore-sezione); }
+    .fototessere-griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+    .fototessere-testo h2 { font-size: 2.4rem; margin-bottom: 18px; }
+    .fototessere-testo p { color: var(--colore-testo-chiaro); margin-bottom: 16px; }
+
+    .lista-vantaggi { list-style: none; margin: 22px 0; }
+    .lista-vantaggi li { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; font-weight: 500; }
+    .lista-vantaggi svg { width: 22px; height: 22px; color: var(--colore-accento); margin-top: 3px; }
+
+    .confronto { background: #fff; border-radius: var(--raggio); padding: 32px; box-shadow: 0 20px 50px rgba(0,0,0,.08); }
+    .confronto h3 { font-size: 1.35rem; margin-bottom: 22px; text-align: center; }
+    .confronto-riga { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid #f0ece5; }
+    .confronto-riga:last-child { border-bottom: none; }
+    .confronto-riga svg { width: 24px; height: 24px; }
+    .confronto-riga .no { color: #c0392b; }
+    .confronto-riga .si { color: #27865b; }
+    .confronto-riga small { display: block; color: var(--colore-testo-chiaro); font-weight: 400; }
+
+    /* ============================================================
+       7) SEZIONE SERVIZI (griglia di card)
+       ============================================================ */
+    .griglia-servizi { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px; }
+    .card { background: var(--colore-sfondo); border: 1px solid #eee; border-radius: var(--raggio); padding: 38px 30px; text-align: center; transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
+    .card:hover { transform: translateY(-8px); box-shadow: 0 22px 45px rgba(0,0,0,.09); border-color: transparent; }
+    .card-icona { width: 72px; height: 72px; margin: 0 auto 22px; display: flex; align-items: center; justify-content: center; background: var(--colore-sezione); color: var(--colore-accento); border-radius: 50%; }
+    .card-icona svg { width: 32px; height: 32px; }
+    .card h3 { font-size: 1.3rem; margin-bottom: 12px; }
+    .card p { color: var(--colore-testo-chiaro); font-size: .98rem; }
+
+    /* ============================================================
+       8) SEZIONE CONTATTI + ORARI
+       ============================================================ */
+    .contatti { background: var(--colore-sezione); }
+    .contatti-griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; }
+    .info-riga { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 26px; }
+    .info-riga .info-icona { flex-shrink: 0; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; background: #fff; color: var(--colore-accento); border-radius: 50%; box-shadow: 0 8px 20px rgba(0,0,0,.06); }
+    .info-riga .info-icona svg { width: 22px; height: 22px; }
+    .info-riga h3 { font-size: 1.1rem; margin-bottom: 4px; }
+    .info-riga p, .info-riga a { color: var(--colore-testo-chiaro); }
+    .info-riga a:hover { color: var(--colore-accento); }
+
+    .orari { background: #fff; border-radius: var(--raggio); padding: 30px; box-shadow: 0 12px 35px rgba(0,0,0,.06); }
+    .orari h3 { margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
+    .orari h3 svg { width: 22px; height: 22px; color: var(--colore-accento); }
+    .orari-riga { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f0ece5; }
+    .orari-riga:last-child { border-bottom: none; }
+    .orari-riga span:first-child { font-weight: 600; }
+    .orari-riga .chiuso { color: #c0392b; font-weight: 600; }
+
+    /* ============================================================
+       9) MAPPA GOOGLE
+       ============================================================ */
+    .mappa iframe { width: 100%; height: 420px; border: 0; display: block; }
+
+    /* ============================================================
+       10) FOOTER
+       ============================================================ */
+    .footer { background: var(--colore-scuro); color: #d9d3cc; padding: 50px 0 34px; text-align: center; }
+    /* Logo nel footer: su targhetta bianca, così il logo scuro resta leggibile */
+    .footer-logo-img { height: 56px; width: auto; background: #fff; padding: 14px 24px; border-radius: 12px; display: inline-block; margin-bottom: 16px; }
+    .footer p { margin-bottom: 6px; }
+    .footer-legale { font-size: .85rem; color: #948d84; margin-top: 20px; line-height: 1.9; }
+
+    /* ============================================================
+       11) COOKIE BANNER (discreto, in basso)
+       ============================================================ */
+    .cookie-banner {
+      position: fixed; left: 20px; right: 20px; bottom: 20px;
+      max-width: 640px; margin: 0 auto;
+      background: #fff; color: var(--colore-testo);
+      border: 1px solid #ececec; border-radius: 14px;
+      box-shadow: 0 18px 45px rgba(0,0,0,.18);
+      padding: 16px 20px; z-index: 200;
+      display: none;            /* nascosto finché non serve */
+      align-items: center; gap: 18px; font-size: .88rem;
+    }
+    .cookie-banner.visibile { display: flex; }  /* mostrato via JS */
+    .cookie-banner p { color: var(--colore-testo-chiaro); margin: 0; }
+    .cookie-banner a { color: var(--colore-accento); font-weight: 600; }
+    .cookie-btn { flex-shrink: 0; background: var(--colore-accento); color: #fff; border: none; padding: 10px 24px; border-radius: 50px; font-weight: 600; font-family: var(--font-testo); cursor: pointer; transition: background .25s ease; }
+    .cookie-btn:hover { background: var(--colore-accento-scuro); }
+
+    /* ============================================================
+       12) RESPONSIVE
+       ============================================================ */
+    @media (max-width: 860px) {
+      .hamburger { display: block; }
+      .menu {
+        position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; gap: 0; background: #fff;
+        border-bottom: 1px solid #eee;
+        max-height: 0; overflow: hidden; transition: max-height .3s ease;
+      }
+      .menu.aperto { max-height: 320px; }
+      .menu a { padding: 16px 24px; border-top: 1px solid #f3f0ea; }
+      .menu a::after { display: none; }
+      .header-inner { justify-content: flex-start; }
+
+      .fototessere-griglia, .contatti-griglia { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.3rem; }
+      .hero-contenuto { padding: 90px 0; }
+      .intestazione-sezione h2 { font-size: 1.9rem; }
+      .sezione { padding: 65px 0; }
+    }
+
+    @media (max-width: 600px) {
+      .cookie-banner { flex-direction: column; align-items: flex-start; left: 12px; right: 12px; bottom: 12px; }
+      .cookie-btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       HEADER: SOLO LOGO CENTRATO + MENU
+       ============================================================ -->
+  <header class="header">
+    <div class="contenitore header-inner">
+      <!-- LOGO (solo immagine, centrato) -->
+      <a href="#" class="logo" aria-label="Photo Fashion - Home">
+        <img src="logo-pf.png" alt="Logo Photo Fashion" class="logo-img">
+      </a>
+
+      <!-- MENU DI NAVIGAZIONE -->
+      <nav class="menu" id="menu">
+        <a href="#mostre">Mostre &amp; Musei</a>
+        <a href="#fototessere">Fototessere</a>
+        <a href="#servizi">Servizi</a>
+        <a href="#contatti">Contatti</a>
+      </nav>
+
+      <!-- Pulsante hamburger (solo su mobile) -->
+      <button class="hamburger" id="hamburger" aria-label="Apri menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HERO - FOTO DELLA VETRINA + FOCUS FOTOTESSERE
+       ============================================================ -->
+  <section class="hero">
+    <div class="contenitore">
+      <div class="hero-contenuto">
+        <span class="etichetta">Il negozio di fotografia di San Donà di Piave</span>
+        <h1>Fototessere <span class="risalto">professionali</span> e stampe d'autore per <span class="risalto">mostre e musei</span>.</h1>
+        <p>
+          Dalla fototessera perfetta per ogni documento alle grandi stampe fine-art
+          per esposizioni e gallerie: un laboratorio storico dove la qualità non è
+          mai lasciata al caso.
+        </p>
+        <div class="hero-bottoni">
+          <a href="#mostre" class="bottone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg>
+            Mostre &amp; Musei
+          </a>
+          <a href="tel:0421560165" class="bottone bottone-chiaro">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Chiama ora
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SEZIONE MOSTRE & MUSEI (punta di diamante professionale)
+       ============================================================ -->
+  <section class="sezione mostre" id="mostre">
+    <div class="contenitore">
+      <div class="intestazione-sezione">
+        <span class="etichetta">Servizi professionali</span>
+        <h2>Stampe d'autore per mostre e musei</h2>
+        <p>
+          Realizziamo stampe in altissima qualità per esposizioni fotografiche,
+          gallerie e musei. Fine-art su carta museale, su tela e su pannelli rigidi:
+          resa cromatica, dettaglio e durata all'altezza delle opere più importanti.
+        </p>
+      </div>
+
+      <div class="mostre-griglia">
+
+        <!-- PUNTO 1: qualità -->
+        <div class="mostre-punto">
+          <div class="mostre-icona">
+            <!-- ICONA: medaglia/qualità -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 12.9 17 22l-5-3-5 3 1.5-9.1"/></svg>
+          </div>
+          <h3>Altissima qualità</h3>
+          <p>Stampa ad alta risoluzione con colori fedeli, calibrati per resistere nel tempo.</p>
+        </div>
+
+        <!-- PUNTO 2: tela -->
+        <div class="mostre-punto">
+          <div class="mostre-icona">
+            <!-- ICONA: quadro/immagine -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg>
+          </div>
+          <h3>Stampa su tela</h3>
+          <p>Canvas dal tocco pittorico, ideale per opere d'arredo e allestimenti espositivi.</p>
+        </div>
+
+        <!-- PUNTO 3: pannelli -->
+        <div class="mostre-punto">
+          <div class="mostre-icona">
+            <!-- ICONA: pannelli -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/></svg>
+          </div>
+          <h3>Stampa su pannelli</h3>
+          <p>Pannelli rigidi pronti da appendere, perfetti per mostre, fiere e musei.</p>
+        </div>
+
+        <!-- PUNTO 4: fine-art -->
+        <div class="mostre-punto">
+          <div class="mostre-icona">
+            <!-- ICONA: carta fine-art (strati) -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <h3>Carta fine-art</h3>
+          <p>Supporti museali di pregio per dare valore e profondità a ogni scatto.</p>
+        </div>
+
+      </div>
+
+      <div class="mostre-cta">
+        <a href="#contatti" class="bottone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Richiedi un preventivo
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BLOCCO FOTOTESSERE IN EVIDENZA (con confronto)
+       ============================================================ -->
+  <section class="sezione fototessere" id="fototessere">
+    <div class="contenitore">
+      <div class="fototessere-griglia">
+
+        <div class="fototessere-testo">
+          <span class="etichetta">Fototessere garantite</span>
+          <h2>La differenza tra "fare una foto" e farla bene.</h2>
+          <p>
+            Una fototessera sbagliata significa un documento respinto e tempo perso.
+            Per questo la realizziamo in studio, con un fotografo che cura luce,
+            posa e sfondo secondo le normative ufficiali per ogni tipo di documento.
+          </p>
+          <ul class="lista-vantaggi">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Valide per Carta d'Identità, Passaporto, Patente e tutti i documenti.
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Scattate in studio con illuminazione professionale.
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Conformi alle normative: risultato garantito.
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Pronte subito, senza attese.
+            </li>
+          </ul>
+          <a href="#contatti" class="bottone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Vieni in studio
+          </a>
+        </div>
+
+        <div class="confronto">
+          <h3>Perché non affidarti alle macchinette?</h3>
+
+          <div class="confronto-riga">
+            <svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            <div><strong>Macchinette automatiche</strong>
+              <small>Luce piatta, sfondi imprecisi e foto spesso rifiutate agli sportelli.</small>
+            </div>
+          </div>
+
+          <div class="confronto-riga">
+            <svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <div><strong>Photo Fashion</strong>
+              <small>Illuminazione corretta, controllo del fotografo e conformità garantita.</small>
+            </div>
+          </div>
+
+          <div class="confronto-riga">
+            <svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            <div><strong>Nessuna assistenza</strong>
+              <small>Se la foto non va bene, il problema resta tuo.</small>
+            </div>
+          </div>
+
+          <div class="confronto-riga">
+            <svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <div><strong>Persone vere che ti seguono</strong>
+              <small>Ti guidiamo noi, dallo scatto alla consegna.</small>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SEZIONE SERVIZI (le 4 card)
+       ============================================================ -->
+  <section class="sezione" id="servizi">
+    <div class="contenitore">
+      <div class="intestazione-sezione">
+        <span class="etichetta">Cosa facciamo</span>
+        <h2>Molto più di un semplice negozio di fotografia</h2>
+        <p>Dalla pellicola al digitale, dai ricordi di famiglia alle idee regalo: mettiamo esperienza e laboratorio interno al tuo servizio.</p>
+      </div>
+
+      <div class="griglia-servizi">
+
+        <!-- CARD 1: LABORATORIO -->
+        <div class="card">
+          <div class="card-icona">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6"/><path d="M10 2v6.3L4.4 18a2 2 0 0 0 1.7 3h11.8a2 2 0 0 0 1.7-3L14 8.3V2"/><line x1="7" y1="15" x2="17" y2="15"/></svg>
+          </div>
+          <h3>Laboratorio Fotografico</h3>
+          <p>Fin dalle origini abbiamo un laboratorio indipendente per lo sviluppo e la stampa di foto e diapositive, da qualsiasi dispositivo: così garantiamo sempre la massima qualità.</p>
+        </div>
+
+        <!-- CARD 2: STAMPE -->
+        <div class="card">
+          <div class="card-icona">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          </div>
+          <h3>Stampe &amp; Fotolibri</h3>
+          <p>Stampiamo su diversi tipi di carta e realizziamo fotolibri curati in ogni dettaglio, per dare valore ai tuoi scatti più belli.</p>
+        </div>
+
+        <!-- CARD 3: DIGITALIZZAZIONE -->
+        <div class="card">
+          <div class="card-icona">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.2"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+          </div>
+          <h3>Digitalizzazione</h3>
+          <p>Rispolvera i tuoi momenti più emozionanti: digitalizziamo diapositive e vecchi filmati VHS, VHSC, Video 8, Mini DV e Super 8, salvandoli per sempre.</p>
+        </div>
+
+        <!-- CARD 4: NEGOZIO E IDEE REGALO -->
+        <div class="card">
+          <div class="card-icona">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          </div>
+          <h3>Negozio &amp; Idee Regalo</h3>
+          <p>Vendiamo materiale fotografico, offriamo assistenza e consigli. In più, uno store dedicato a regali speciali: cornici, calendari e prodotti stagionali (come quelli natalizi).</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SEZIONE CONTATTI + ORARI
+       ============================================================ -->
+  <section class="sezione contatti" id="contatti">
+    <div class="contenitore">
+      <div class="intestazione-sezione">
+        <span class="etichetta">Dove trovarci</span>
+        <h2>Passa a trovarci in negozio</h2>
+        <p>Siamo a San Donà di Piave. Chiamaci, scrivici o vieni direttamente da noi: saremo felici di aiutarti.</p>
+      </div>
+
+      <div class="contatti-griglia">
+
+        <div>
+          <div class="info-riga">
+            <div class="info-icona">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <h3>Indirizzo</h3>
+              <p>Via Sabbioni 5<br>30027 San Donà di Piave (VE)</p>
+            </div>
+          </div>
+
+          <div class="info-riga">
+            <div class="info-icona">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <h3>Telefono</h3>
+              <p>
+                <a href="tel:0421560165">0421 560165</a><br>
+                <a href="tel:3337750593">333 7750593</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="info-riga">
+            <div class="info-icona">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <h3>E-mail</h3>
+              <p><a href="mailto:info@photofashion.it">info@photofashion.it</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="orari">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Orari di apertura
+          </h3>
+          <div class="orari-riga"><span>Lun - Ven</span><span>9.00 - 12.30 / 15.30 - 19.00</span></div>
+          <div class="orari-riga"><span>Sabato</span><span>9.00 - 12.30</span></div>
+          <div class="orari-riga"><span>Domenica</span><span class="chiuso">Chiuso</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MAPPA GOOGLE
+       ============================================================ -->
+  <div class="mappa">
+    <iframe
+      src="https://maps.google.com/maps?q=Via%20Sabbioni%205,%20San%20Don%C3%A0%20di%20Piave%2030027&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Mappa Photo Fashion - Via Sabbioni 5, San Donà di Piave">
+    </iframe>
+  </div>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="contenitore">
+      <img src="logo-pf.png" alt="Photo Fashion" class="footer-logo-img">
+      <p>Fotografia, ricordi e passione dal cuore di San Donà di Piave.</p>
+
+      <!-- DATI LEGALI -->
+      <p class="footer-legale">
+        &copy; Copyright 2026 Photo Fashion di Frullini Nicoletta - All Rights Reserved<br>
+        P.I. 04381220278
+      </p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       COOKIE BANNER (discreto)
+       ============================================================ -->
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Informativa cookie">
+    <p>Questo sito utilizza cookie tecnici e servizi di terze parti (es. la mappa) per offrirti la migliore esperienza. <a href="#">Maggiori informazioni</a></p>
+    <button class="cookie-btn" id="cookieOk">Accetta</button>
+  </div>
+
+  <!-- ============================================================
+       SCRIPT: menu mobile + cookie banner
+       ============================================================ -->
+  <script>
+    // --- Menu mobile ---
+    const hamburger = document.getElementById('hamburger');
+    const menu = document.getElementById('menu');
+    hamburger.addEventListener('click', () => menu.classList.toggle('aperto'));
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => menu.classList.remove('aperto'));
+    });
+
+    // --- Cookie banner ---
+    // Mostra il banner solo se l'utente non ha già dato il consenso.
+    const banner = document.getElementById('cookieBanner');
+    const cookieOk = document.getElementById('cookieOk');
+    let consenso = null;
+    try { consenso = localStorage.getItem('cookieConsentPF'); } catch (e) {}
+    if (!consenso) { banner.classList.add('visibile'); }
+    cookieOk.addEventListener('click', () => {
+      try { localStorage.setItem('cookieConsentPF', '1'); } catch (e) {}
+      banner.classList.remove('visibile');
+    });
+  </script>
+
+</body>
+</html>
